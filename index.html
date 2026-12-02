@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="extra-tools.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AIverse — Discover AI Tools & Workflows</title>
@@ -4709,7 +4710,7 @@
             ]
         }];
 
-        const TOOLS = [
+        const TOOLS = [...(window.EXTRA_TOOLS || []),
            // ===== Chatbots =====
             { name: "Qwen Chat", logo: "💬", desc: "Alibaba's free AI assistant with strong coding and multilingual skills.", category: "Chatbots", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://chat.qwen.ai" },
             { name: "Kimi", logo: "💬", desc: "Moonshot AI's assistant, known for very long context and strong reasoning.", category: "Chatbots", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.kimi.com" },
@@ -5359,7 +5360,7 @@
         // ===== ADDON LOCATION: category icon/color lookup — add entries here
         // as you add new tool categories. Anything missing falls back to a
         // sensible default instead of ever showing "0 tools".
-        const CATEGORY_STYLE = {
+  const CATEGORY_STYLE = { ...(window.EXTRA_CATEGORY_STYLE || {}),
            "App & Website Builders":   { ico: "🏗️", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
             "Open Source & Local AI":   { ico: "🏠", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
             "AI Development Platforms": { ico: "🛠️", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
