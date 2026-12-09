@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="extra-tools.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AIverse — Discover AI Tools & Workflows</title>
@@ -4710,8 +4709,361 @@
             ]
         }];
 
-        const TOOLS = [...(window.EXTRA_TOOLS || []),
-           // ===== Chatbots =====
+        const TOOLS = [
+            // ===== Your original tools (restored) =====
+            { name: "ChatGPT", logo: "🤖", desc: "Conversational AI for writing, code, and reasoning tasks.", category: "Chatbots", pricing: "Freemium", rating: 4.9, users: "180M", free: true, platform: "Web, Desktop, Mobile", tag: "Editor's Choice", website: "https://chatgpt.com" },
+            { name: "Claude", logo: "✦", desc: "Thoughtful AI assistant built for deep reasoning and long context.", category: "Chatbots", pricing: "Freemium", rating: 4.9, users: "40M", free: true, platform: "Web, Desktop, Mobile", tag: "Trending", website: "https://claude.ai" },
+            { name: "Gemini", logo: "◆", desc: "Google's multimodal AI across search, docs, and workspace.", category: "Chatbots", pricing: "Freemium", rating: 4.7, users: "95M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://gemini.google.com" },
+            { name: "Microsoft Copilot", logo: "🪟", desc: "Microsoft's AI assistant built into Windows, Edge, and Office.", category: "Chatbots", pricing: "Freemium", rating: 4.5, users: "150M", free: true, platform: "Web, Desktop, Mobile", tag: "Popular", website: "https://copilot.microsoft.com" },
+            { name: "Grok", logo: "🐦", desc: "xAI's conversational assistant integrated with X, known for real-time info.", category: "Chatbots", pricing: "Freemium", rating: 4.4, users: "20M", free: true, platform: "Web, Mobile", tag: "Trending", website: "https://grok.com" },
+            { name: "DeepSeek", logo: "🐋", desc: "Open-weight reasoning model with a free chat interface and strong coding skills.", category: "Chatbots", pricing: "Freemium", rating: 4.6, users: "40M", free: true, platform: "Web, Mobile", tag: "Trending", website: "https://www.deepseek.com" },
+            { name: "Mistral Le Chat", logo: "🌬️", desc: "Mistral AI's chat assistant with web search, code, and image tools.", category: "Chatbots", pricing: "Freemium", rating: 4.4, users: "5M", free: true, platform: "Web, Mobile", tag: "New", website: "https://chat.mistral.ai" },
+            { name: "Poe", logo: "🎭", desc: "One subscription, access to many chatbots (GPT, Claude, Gemini, and more) in one app.", category: "Chatbots", pricing: "Freemium", rating: 4.3, users: "10M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://poe.com" },
+            { name: "Pi", logo: "💠", desc: "Inflection AI's emotionally supportive, conversational personal assistant.", category: "Chatbots", pricing: "Free", rating: 4.2, users: "6M", free: true, platform: "Web, Mobile", tag: "New", website: "https://pi.ai" },
+            { name: "Perplexity", logo: "❖", desc: "Answer engine that cites sources in real time.", category: "AI Search & Research", pricing: "Freemium", rating: 4.8, users: "30M", free: true, platform: "Web, Mobile", tag: "Trending", website: "https://www.perplexity.ai" },
+            { name: "You.com", logo: "🔎", desc: "AI-powered search engine with app integrations and personalized results.", category: "AI Search & Research", pricing: "Freemium", rating: 4.4, users: "5M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://you.com" },
+            { name: "Consensus", logo: "🔬", desc: "AI search engine that answers questions using findings from peer-reviewed papers.", category: "AI Search & Research", pricing: "Freemium", rating: 4.5, users: "2M", free: true, platform: "Web", tag: "Popular", website: "https://consensus.app" },
+            { name: "Elicit", logo: "📑", desc: "AI research assistant that finds, summarizes, and extracts data from academic papers.", category: "AI Search & Research", pricing: "Freemium", rating: 4.5, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://elicit.com" },
+            { name: "Midjourney", logo: "🎨", desc: "Best-in-class AI art and image generation via Discord & web.", category: "Image Generation", pricing: "Paid", rating: 4.8, users: "20M", free: false, platform: "Web, Discord", tag: "Popular", website: "https://www.midjourney.com" },
+            { name: "Leonardo AI", logo: "🖼️", desc: "AI image generation platform with fine-tuned models for game and product art.", category: "Image Generation", pricing: "Freemium", rating: 4.6, users: "18M", free: true, platform: "Web", tag: "Popular", website: "https://leonardo.ai" },
+            { name: "Recraft", logo: "🧩", desc: "AI design tool for vector art, icons, and brand-consistent image generation.", category: "Image Generation", pricing: "Freemium", rating: 4.5, users: "2M", free: true, platform: "Web", tag: "New", website: "https://www.recraft.ai" },
+            { name: "FLUX", logo: "⚡", desc: "High-quality open-weight image generation model family from Black Forest Labs.", category: "Image Generation", pricing: "Freemium", rating: 4.6, users: "5M", free: true, platform: "Web, API", tag: "Trending", website: "https://blackforestlabs.ai" },
+            { name: "Stable Diffusion", logo: "🌊", desc: "Open-source image generation model, run locally or via hosted platforms.", category: "Image Generation", pricing: "Free", rating: 4.5, users: "25M", free: true, platform: "Web, Desktop, API", tag: "Popular", website: "https://stability.ai" },
+            { name: "Adobe Firefly", logo: "🔥", desc: "Commercially safe generative art integrated with Creative Cloud.", category: "Image Generation", pricing: "Freemium", rating: 4.5, users: "12M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://www.adobe.com/products/firefly.html" },
+            { name: "Ideogram", logo: "🖼️", desc: "AI image generation with text rendering.", category: "Image Generation", pricing: "Freemium", rating: 4.5, users: "5M", free: true, platform: "Web", tag: "Trending", website: "https://ideogram.ai" },
+            { name: "Cursor", logo: "💻", desc: "AI-native code editor built for pair-programming with models.", category: "Coding", pricing: "Freemium", rating: 4.9, users: "5M", free: true, platform: "Desktop", tag: "Editor's Choice", website: "https://www.cursor.com" },
+            { name: "GitHub Copilot", logo: "👨‍💻", desc: "AI pair programmer for developers.", category: "Coding", pricing: "Paid", rating: 4.8, users: "15M", free: false, platform: "Desktop, Web", tag: "Editor's Choice", website: "https://github.com/features/copilot" },
+            { name: "Replit AI", logo: "🚀", desc: "Cloud coding platform with integrated AI.", category: "Coding", pricing: "Freemium", rating: 4.7, users: "20M", free: true, platform: "Web", tag: "Trending", website: "https://replit.com" },
+            { name: "Windsurf", logo: "🏄", desc: "AI-native code editor (formerly Codeium) with agentic multi-file editing.", category: "Coding", pricing: "Freemium", rating: 4.6, users: "3M", free: true, platform: "Desktop", tag: "Trending", website: "https://windsurf.com" },
+            { name: "Amazon Q Developer", logo: "🟧", desc: "AWS's AI coding assistant for building, debugging, and reviewing code.", category: "Coding", pricing: "Freemium", rating: 4.3, users: "4M", free: true, platform: "Desktop, Web", tag: "Popular", website: "https://aws.amazon.com/q/developer" },
+            { name: "Sourcegraph Cody", logo: "🧭", desc: "AI coding assistant with deep codebase context for large engineering teams.", category: "Coding", pricing: "Freemium", rating: 4.4, users: "500K", free: true, platform: "Desktop, Web", tag: "Popular", website: "https://sourcegraph.com/cody" },
+            { name: "Canva AI", logo: "🖌️", desc: "Magic design tools for social posts, decks, and branding.", category: "Design", pricing: "Freemium", rating: 4.7, users: "50M", free: true, platform: "Web, Mobile", tag: "Trending", website: "https://www.canva.com/ai-image-generator" },
+            { name: "Figma AI", logo: "🎯", desc: "AI features built into Figma for generating layouts, content, and design variations.", category: "Design", pricing: "Freemium", rating: 4.7, users: "13M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://www.figma.com" },
+            { name: "Framer AI", logo: "🖥️", desc: "Generates full, editable websites from a text prompt using Framer's design engine.", category: "Design", pricing: "Freemium", rating: 4.5, users: "3M", free: true, platform: "Web", tag: "Trending", website: "https://www.framer.com/ai" },
+            { name: "Uizard", logo: "🧱", desc: "Turns sketches or text prompts into editable UI mockups and prototypes.", category: "Design", pricing: "Freemium", rating: 4.3, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://uizard.io" },
+            { name: "Looka", logo: "🎨", desc: "AI-powered logo and brand identity design.", category: "Design", pricing: "Paid", rating: 4.3, users: "3M", free: false, platform: "Web", tag: "New", website: "https://looka.com" },
+            { name: "ElevenLabs", logo: "🎙️", desc: "Ultra-realistic AI voice generation and cloning.", category: "Audio & Voice", pricing: "Freemium", rating: 4.8, users: "6M", free: true, platform: "Web, API", tag: "New", website: "https://elevenlabs.io" },
+            { name: "Descript", logo: "🎙️", desc: "AI-powered podcast, audio, and video editing.", category: "Audio & Voice", pricing: "Freemium", rating: 4.8, users: "8M", free: true, platform: "Desktop", tag: "Editor's Choice", website: "https://www.descript.com" },
+            { name: "Murf", logo: "🎤", desc: "AI voiceover studio for videos and presentations.", category: "Audio & Voice", pricing: "Freemium", rating: 4.5, users: "4M", free: true, platform: "Web", tag: "Popular", website: "https://murf.ai" },
+            { name: "Adobe Podcast", logo: "🎧", desc: "Free AI audio enhancement tool that cleans up recordings to studio quality.", category: "Audio & Voice", pricing: "Free", rating: 4.6, users: "4M", free: true, platform: "Web", tag: "Popular", website: "https://podcast.adobe.com" },
+            { name: "Resemble AI", logo: "🗯️", desc: "AI voice cloning and real-time speech generation for developers and studios.", category: "Audio & Voice", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web, API", tag: "Popular", website: "https://www.resemble.ai" },
+            { name: "Speechify", logo: "📢", desc: "Text-to-speech app that reads articles, PDFs, and books aloud in natural voices.", category: "Audio & Voice", pricing: "Freemium", rating: 4.6, users: "25M", free: true, platform: "Web, Mobile, Desktop", tag: "Popular", website: "https://speechify.com" },
+            { name: "Suno", logo: "🎵", desc: "Generate full songs with vocals from a text prompt.", category: "Music Generation", pricing: "Freemium", rating: 4.7, users: "9M", free: true, platform: "Web, Mobile", tag: "Trending", website: "https://suno.com" },
+            { name: "Udio", logo: "🎼", desc: "Generate full songs with vocals and instrumentation from a text prompt.", category: "Music Generation", pricing: "Freemium", rating: 4.6, users: "8M", free: true, platform: "Web", tag: "Trending", website: "https://www.udio.com" },
+            { name: "AIVA", logo: "🎹", desc: "AI composer that generates original instrumental soundtracks and scores.", category: "Music Generation", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://www.aiva.ai" },
+            { name: "Soundraw", logo: "🎚️", desc: "AI music generator for royalty-free background tracks, customizable by mood.", category: "Music Generation", pricing: "Freemium", rating: 4.3, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://soundraw.io" },
+            { name: "Beatoven", logo: "🎶", desc: "AI-composed royalty-free music generated to match a video's mood and length.", category: "Music Generation", pricing: "Freemium", rating: 4.2, users: "500K", free: true, platform: "Web", tag: "New", website: "https://www.beatoven.ai" },
+            { name: "Jasper", logo: "✍️", desc: "AI copywriting platform for blogs, ads, and brand voice content.", category: "Writing", pricing: "Paid", rating: 4.6, users: "4M", free: false, platform: "Web", tag: "Popular", website: "https://www.jasper.ai" },
+            { name: "Grammarly AI", logo: "📚", desc: "Grammar correction and AI writing assistant.", category: "Writing", pricing: "Freemium", rating: 4.8, users: "40M", free: true, platform: "Web, Desktop", tag: "Editor's Choice", website: "https://www.grammarly.com" },
+            { name: "Writesonic", logo: "✍️", desc: "AI writer for blog posts, articles, and product descriptions.", category: "Writing", pricing: "Freemium", rating: 4.5, users: "8M", free: true, platform: "Web", tag: "Trending", website: "https://writesonic.com" },
+            { name: "WordPress AI", logo: "📝", desc: "AI-powered content creation for WordPress sites.", category: "Writing", pricing: "Freemium", rating: 4.3, users: "40M", free: true, platform: "Web", tag: "Popular", website: "https://wordpress.com" },
+            { name: "Rytr", logo: "🖋️", desc: "AI writing assistant for short-form content: ads, emails, and social copy.", category: "Writing", pricing: "Freemium", rating: 4.4, users: "10M", free: true, platform: "Web", tag: "Popular", website: "https://rytr.me" },
+            { name: "QuillBot", logo: "🪶", desc: "AI paraphrasing, grammar checking, and summarizing tool for writers and students.", category: "Writing", pricing: "Freemium", rating: 4.5, users: "50M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://quillbot.com" },
+            { name: "Sudowrite", logo: "📖", desc: "AI writing partner built specifically for fiction and creative storytelling.", category: "Writing", pricing: "Paid", rating: 4.5, users: "500K", free: false, platform: "Web", tag: "Popular", website: "https://www.sudowrite.com" },
+            { name: "Writer", logo: "🖊️", desc: "Enterprise AI writing platform with brand voice and governance controls.", category: "Writing", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://writer.com" },
+            { name: "Runway", logo: "🎬", desc: "AI video editing and generation platform.", category: "Video Generation", pricing: "Freemium", rating: 4.6, users: "6M", free: true, platform: "Web", tag: "Editor's Choice", website: "https://runwayml.com" },
+            { name: "Pika", logo: "🎞️", desc: "AI video generation from text and images.", category: "Video Generation", pricing: "Freemium", rating: 4.4, users: "3M", free: true, platform: "Web", tag: "New", website: "https://pika.art" },
+            { name: "CapCut AI", logo: "✂️", desc: "AI-powered editing tools for creators.", category: "Video Generation", pricing: "Freemium", rating: 4.7, users: "100M", free: true, platform: "Desktop, Mobile", tag: "Trending", website: "https://www.capcut.com" },
+            { name: "Kling AI", logo: "🎦", desc: "High-fidelity AI video generation model from Kuaishou, known for realism.", category: "Video Generation", pricing: "Freemium", rating: 4.6, users: "8M", free: true, platform: "Web", tag: "Trending", website: "https://klingai.com" },
+            { name: "Luma Dream Machine", logo: "🌙", desc: "Generates realistic, cinematic video clips from text or image prompts.", category: "Video Generation", pricing: "Freemium", rating: 4.5, users: "6M", free: true, platform: "Web", tag: "Trending", website: "https://lumalabs.ai/dream-machine" },
+            { name: "HeyGen", logo: "🗣️", desc: "AI avatar video generator for talking-head marketing and training videos.", category: "Video Generation", pricing: "Freemium", rating: 4.6, users: "5M", free: true, platform: "Web", tag: "Popular", website: "https://www.heygen.com" },
+            { name: "Synthesia", logo: "🧑‍💼", desc: "Turns text scripts into professional AI-avatar presenter videos.", category: "Video Generation", pricing: "Freemium", rating: 4.6, users: "3M", free: true, platform: "Web", tag: "Editor's Choice", website: "https://www.synthesia.io" },
+            { name: "InVideo AI", logo: "🎥", desc: "Generates full edited videos with voiceover and stock footage from a prompt.", category: "Video Generation", pricing: "Freemium", rating: 4.4, users: "6M", free: true, platform: "Web", tag: "Popular", website: "https://invideo.io" },
+            { name: "VEED AI", logo: "✂️", desc: "Browser-based video editor with AI subtitles, avatars, and auto-editing.", category: "Video Generation", pricing: "Freemium", rating: 4.5, users: "5M", free: true, platform: "Web", tag: "Popular", website: "https://www.veed.io" },
+            { name: "Buffer AI", logo: "📱", desc: "Generates and schedules social media posts across platforms.", category: "Social Media", pricing: "Freemium", rating: 4.5, users: "2M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://buffer.com" },
+            { name: "Hootsuite", logo: "🦉", desc: "Social media scheduling and management with AI-generated captions.", category: "Social Media", pricing: "Freemium", rating: 4.4, users: "18M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://hootsuite.com" },
+            { name: "Predis AI", logo: "🪄", desc: "Generates social media posts, carousels, and video ads from a URL or idea.", category: "Social Media", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://predis.ai" },
+            { name: "Ocoya", logo: "🗓️", desc: "AI content creation and scheduling tool for social media managers.", category: "Social Media", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "Popular", website: "https://www.ocoya.com" },
+            { name: "FeedHive", logo: "🐝", desc: "AI-assisted social media scheduling with performance prediction.", category: "Social Media", pricing: "Freemium", rating: 4.3, users: "200K", free: true, platform: "Web", tag: "New", website: "https://www.feedhive.com" },
+            { name: "Taplio", logo: "🔗", desc: "AI-powered LinkedIn content creation and personal branding tool.", category: "Social Media", pricing: "Paid", rating: 4.5, users: "500K", free: false, platform: "Web", tag: "Popular", website: "https://taplio.com" },
+            { name: "Surfer SEO", logo: "🏄", desc: "Optimizes content for search rankings with AI-driven analysis.", category: "SEO", pricing: "Paid", rating: 4.5, users: "1M", free: false, platform: "Web", tag: "Popular", website: "https://surferseo.com" },
+            { name: "Semrush", logo: "📊", desc: "All-in-one SEO, content, and competitor research platform with AI tools.", category: "SEO", pricing: "Paid", rating: 4.6, users: "10M", free: false, platform: "Web", tag: "Editor's Choice", website: "https://www.semrush.com" },
+            { name: "Ahrefs", logo: "📉", desc: "SEO and backlink analysis toolkit with AI-assisted content insights.", category: "SEO", pricing: "Paid", rating: 4.6, users: "1M", free: false, platform: "Web", tag: "Popular", website: "https://ahrefs.com" },
+            { name: "Frase", logo: "🧠", desc: "AI content research and SEO optimization tool built around search intent.", category: "SEO", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://www.frase.io" },
+            { name: "Scalenut", logo: "🥜", desc: "AI SEO and content marketing platform for planning and writing ranked content.", category: "SEO", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "Popular", website: "https://www.scalenut.com" },
+            { name: "NeuronWriter", logo: "🧬", desc: "AI content optimization tool that scores drafts against top-ranking pages.", category: "SEO", pricing: "Paid", rating: 4.4, users: "300K", free: false, platform: "Web", tag: "Popular", website: "https://neuronwriter.com" },
+            { name: "Khanmigo", logo: "🎓", desc: "Khan Academy's AI tutor that guides students through problems step by step.", category: "Education", pricing: "Freemium", rating: 4.6, users: "2M", free: true, platform: "Web", tag: "Popular", website: "https://www.khanmigo.ai" },
+            { name: "NotebookLM", logo: "📔", desc: "Google's AI research notebook that answers questions grounded in your own sources.", category: "Education", pricing: "Free", rating: 4.7, users: "10M", free: true, platform: "Web", tag: "Trending", website: "https://notebooklm.google" },
+            { name: "Anki AI", logo: "🧠", desc: "AI-enhanced spaced repetition for learning.", category: "Education", pricing: "Free", rating: 4.6, users: "15M", free: true, platform: "Web, Desktop, Mobile", tag: "New", website: "https://apps.ankiweb.net" },
+            { name: "Quizlet AI", logo: "📝", desc: "AI-powered study tools and practice tests.", category: "Education", pricing: "Freemium", rating: 4.5, users: "60M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://quizlet.com" },
+            { name: "StudyFetch", logo: "📘", desc: "AI study platform that turns notes and slides into flashcards and quizzes.", category: "Education", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "New", website: "https://studyfetch.com" },
+            { name: "Knowt", logo: "📒", desc: "AI-powered flashcards and study guides generated from notes or textbooks.", category: "Education", pricing: "Freemium", rating: 4.4, users: "3M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://knowt.com" },
+            { name: "Notion AI", logo: "📓", desc: "All-in-one workspace with AI features.", category: "Productivity", pricing: "Freemium", rating: 4.6, users: "30M", free: true, platform: "Web, Desktop, Mobile", tag: "Trending", website: "https://www.notion.so" },
+            { name: "ClickUp", logo: "✅", desc: "All-in-one project management with a built-in AI assistant.", category: "Productivity", pricing: "Freemium", rating: 4.6, users: "10M", free: true, platform: "Web, Desktop, Mobile", tag: "Trending", website: "https://clickup.com" },
+            { name: "Motion", logo: "⏱️", desc: "AI calendar and task manager that automatically schedules your day.", category: "Productivity", pricing: "Paid", rating: 4.4, users: "1M", free: false, platform: "Web, Mobile, Desktop", tag: "Popular", website: "https://www.usemotion.com" },
+            { name: "Taskade", logo: "🗂️", desc: "AI-powered task lists, notes, and mind maps with built-in AI agents.", category: "Productivity", pricing: "Freemium", rating: 4.4, users: "3M", free: true, platform: "Web, Mobile, Desktop", tag: "Popular", website: "https://www.taskade.com" },
+            { name: "Tana", logo: "🪢", desc: "AI-native workspace combining notes, tasks, and structured knowledge graphs.", category: "Productivity", pricing: "Freemium", rating: 4.5, users: "500K", free: true, platform: "Web, Desktop", tag: "Trending", website: "https://tana.inc" },
+            { name: "HubSpot AI", logo: "📊", desc: "AI-powered CRM and marketing automation.", category: "Marketing", pricing: "Freemium", rating: 4.5, users: "150M", free: true, platform: "Web", tag: "Popular", website: "https://www.hubspot.com" },
+            { name: "Mailchimp", logo: "🐵", desc: "Email marketing platform with AI content and subject-line generation.", category: "Marketing", pricing: "Freemium", rating: 4.5, users: "13M", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://mailchimp.com" },
+            { name: "AdCreative.ai", logo: "📣", desc: "Generates ad creatives and banners optimized for conversion, from a prompt.", category: "Marketing", pricing: "Paid", rating: 4.5, users: "1M", free: false, platform: "Web", tag: "Popular", website: "https://www.adcreative.ai" },
+            { name: "Copy.ai", logo: "✏️", desc: "Go-to-market workflow automation platform, formerly known for AI copywriting.", category: "Marketing", pricing: "Freemium", rating: 4.4, users: "10M", free: true, platform: "Web", tag: "Popular", website: "https://copy.ai" },
+            { name: "Zapier AI", logo: "⚡", desc: "No-code automation with AI-powered workflows.", category: "Automation", pricing: "Freemium", rating: 4.7, users: "20M", free: true, platform: "Web", tag: "Editor's Choice", website: "https://zapier.com" },
+            { name: "Make", logo: "🔀", desc: "Visual automation builder for connecting apps and workflows.", category: "Automation", pricing: "Freemium", rating: 4.6, users: "3M", free: true, platform: "Web", tag: "Trending", website: "https://www.make.com" },
+            { name: "n8n", logo: "🧵", desc: "Open-source workflow automation tool with AI-agent building blocks.", category: "Automation", pricing: "Freemium", rating: 4.6, users: "3M", free: true, platform: "Web, Desktop", tag: "Trending", website: "https://n8n.io" },
+            { name: "Bardeen", logo: "🕹️", desc: "Browser automation tool that turns repetitive web tasks into one-click AI workflows.", category: "Automation", pricing: "Freemium", rating: 4.4, users: "500K", free: true, platform: "Web", tag: "Popular", website: "https://www.bardeen.ai" },
+            { name: "Activepieces", logo: "🧩", desc: "Open-source, no-code automation platform with AI-assisted flow building.", category: "Automation", pricing: "Freemium", rating: 4.3, users: "300K", free: true, platform: "Web", tag: "Popular", website: "https://www.activepieces.com" },
+            { name: "Tableau AI", logo: "📈", desc: "AI-driven data visualization and analytics.", category: "Data Analytics", pricing: "Paid", rating: 4.6, users: "8M", free: false, platform: "Web, Desktop", tag: "Popular", website: "https://www.tableau.com" },
+            { name: "Power BI", logo: "📶", desc: "Business analytics and visualization platform with Copilot AI features.", category: "Data Analytics", pricing: "Paid", rating: 4.5, users: "10M", free: false, platform: "Web, Desktop", tag: "Popular", website: "https://powerbi.microsoft.com" },
+            { name: "Julius AI", logo: "📐", desc: "AI data analyst that answers questions and builds charts from your spreadsheets.", category: "Data Analytics", pricing: "Freemium", rating: 4.5, users: "2M", free: true, platform: "Web", tag: "Trending", website: "https://julius.ai" },
+            { name: "Akkio", logo: "📈", desc: "No-code AI platform for building predictive models from business data.", category: "Data Analytics", pricing: "Paid", rating: 4.3, users: "300K", free: false, platform: "Web", tag: "Popular", website: "https://www.akkio.com" },
+            { name: "Hex", logo: "🔷", desc: "Collaborative notebook platform for data analysis with AI-assisted queries.", category: "Data Analytics", pricing: "Freemium", rating: 4.5, users: "500K", free: true, platform: "Web", tag: "Popular", website: "https://hex.tech" },
+            { name: "DataLab", logo: "🧪", desc: "AI-assisted notebook environment for data science, by DataCamp.", category: "Data Analytics", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "New", website: "https://datalab.datacamp.com" },
+            { name: "Manus", logo: "🤲", desc: "General-purpose autonomous AI agent that plans and executes multi-step tasks.", category: "AI Agents", pricing: "Freemium", rating: 4.4, users: "5M", free: true, platform: "Web", tag: "Trending", website: "https://manus.im" },
+            { name: "Genspark", logo: "✨", desc: "AI agent platform that autonomously researches and builds custom outputs.", category: "AI Agents", pricing: "Freemium", rating: 4.3, users: "3M", free: true, platform: "Web", tag: "Trending", website: "https://www.genspark.ai" },
+            { name: "CrewAI", logo: "👥", desc: "Open-source framework for orchestrating teams of collaborative AI agents.", category: "AI Agents", pricing: "Freemium", rating: 4.5, users: "1M", free: true, platform: "Web, API", tag: "Popular", website: "https://www.crewai.com" },
+            { name: "Dify", logo: "🧠", desc: "Open-source platform for building and deploying LLM-powered agent applications.", category: "AI Agents", pricing: "Freemium", rating: 4.5, users: "1M", free: true, platform: "Web, API", tag: "Popular", website: "https://dify.ai" },
+            { name: "LangGraph", logo: "🕸️", desc: "Framework by LangChain for building stateful, controllable AI agent workflows.", category: "AI Agents", pricing: "Free", rating: 4.4, users: "500K", free: true, platform: "API", tag: "Popular", website: "https://www.langchain.com/langgraph" },
+            { name: "Gamma", logo: "🎴", desc: "Generates full, designed presentations and documents from a text prompt.", category: "Presentations", pricing: "Freemium", rating: 4.6, users: "20M", free: true, platform: "Web", tag: "Editor's Choice", website: "https://gamma.app" },
+            { name: "Beautiful.ai", logo: "📊", desc: "AI-powered presentation creation platform.", category: "Presentations", pricing: "Freemium", rating: 4.6, users: "4M", free: true, platform: "Web", tag: "Popular", website: "https://www.beautiful.ai" },
+            { name: "SlidesAI", logo: "🖼️", desc: "Turns text or outlines into Google Slides presentations automatically.", category: "Presentations", pricing: "Freemium", rating: 4.3, users: "2M", free: true, platform: "Web", tag: "Popular", website: "https://www.slidesai.io" },
+            { name: "Plus AI", logo: "➕", desc: "AI presentation add-on for Google Slides and PowerPoint.", category: "Presentations", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://plusdocs.com" },
+            { name: "Otter.ai", logo: "🦦", desc: "AI meeting assistant that transcribes, summarizes, and answers questions about calls.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.5, users: "25M", free: true, platform: "Web, Mobile, Desktop", tag: "Editor's Choice", website: "https://otter.ai" },
+            { name: "Fireflies.ai", logo: "🪰", desc: "Records, transcribes, and summarizes meetings across video-call platforms.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.5, users: "10M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://fireflies.ai" },
+            { name: "Fathom", logo: "⚓", desc: "Free AI notetaker that records and highlights key moments in video calls.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.7, users: "5M", free: true, platform: "Web, Desktop", tag: "Trending", website: "https://fathom.ai" },
+            { name: "tl;dv", logo: "📼", desc: "AI meeting recorder with timestamped notes and CRM auto-updates.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.6, users: "3M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://tldv.io" },
+            { name: "Avoma", logo: "🎙️", desc: "AI meeting assistant focused on sales call analysis and coaching.", category: "Meetings & Transcription", pricing: "Paid", rating: 4.5, users: "500K", free: false, platform: "Web", tag: "Popular", website: "https://www.avoma.com" },
+            { name: "Humata", logo: "📁", desc: "Upload documents and ask questions, with AI answers cited from the source.", category: "Documents & Knowledge", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Popular", website: "https://www.humata.ai" },
+            { name: "ChatPDF", logo: "📄", desc: "Chat with any PDF — ask questions and get answers with page references.", category: "Documents & Knowledge", pricing: "Freemium", rating: 4.3, users: "5M", free: true, platform: "Web", tag: "Popular", website: "https://www.chatpdf.com" },
+            { name: "AskYourPDF", logo: "📎", desc: "AI chatbot for querying, summarizing, and extracting data from PDFs.", category: "Documents & Knowledge", pricing: "Freemium", rating: 4.2, users: "2M", free: true, platform: "Web", tag: "Popular", website: "https://askyourpdf.com" },
+            { name: "Adobe Acrobat AI Assistant", logo: "🅰️", desc: "AI assistant built into Acrobat for summarizing and querying PDFs.", category: "Documents & Knowledge", pricing: "Freemium", rating: 4.4, users: "10M", free: true, platform: "Web, Desktop", tag: "Popular", website: "https://www.adobe.com/acrobat/generative-ai-pdf.html" },
+            { name: "Meshy", logo: "🧱", desc: "Generates 3D models and textures from text prompts or 2D images.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.4, users: "1M", free: true, platform: "Web", tag: "Trending", website: "https://www.meshy.ai" },
+            { name: "Tripo", logo: "🔺", desc: "Fast AI text-to-3D and image-to-3D model generation for games and AR.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "New", website: "https://www.tripo3d.ai" },
+            { name: "Spline AI", logo: "🌀", desc: "AI tools inside Spline for generating and editing 3D web design assets.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.5, users: "2M", free: true, platform: "Web", tag: "Popular", website: "https://spline.design" },
+            { name: "Luma AI (Genie)", logo: "🧞", desc: "Luma's text-to-3D tool for generating game-ready 3D assets.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.3, users: "500K", free: true, platform: "Web", tag: "New", website: "https://lumalabs.ai/genie" },
+            { name: "DeepL", logo: "🌐", desc: "Highly accurate AI translation for text and documents across 30+ languages.", category: "Translation", pricing: "Freemium", rating: 4.8, users: "40M", free: true, platform: "Web, Desktop, Mobile", tag: "Editor's Choice", website: "https://www.deepl.com" },
+            { name: "Google Translate", logo: "🗺️", desc: "Free translation across 100+ languages with camera and conversation modes.", category: "Translation", pricing: "Free", rating: 4.5, users: "1B", free: true, platform: "Web, Mobile", tag: "Popular", website: "https://translate.google.com" },
+            { name: "Lokalise", logo: "🏳️", desc: "AI-assisted localization platform for translating apps and websites.", category: "Translation", pricing: "Paid", rating: 4.5, users: "3M", free: false, platform: "Web", tag: "Popular", website: "https://lokalise.com" },
+            // ===== App & Website Builders =====
+            { name: "Lovable", logo: "💖", desc: "Builds working web apps from a chat conversation, no coding required.", category: "App & Website Builders", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://lovable.dev" },
+            { name: "Bolt.new", logo: "⚡", desc: "Prompt-to-app builder that runs a full-stack project right in your browser.", category: "App & Website Builders", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://bolt.new" },
+            { name: "v0", logo: "🔺", desc: "Vercel's AI tool that turns prompts into working user interfaces and apps.", category: "App & Website Builders", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://v0.dev" },
+            { name: "Webflow", logo: "🌐", desc: "Visual website builder with AI features for layout, copy and design.", category: "App & Website Builders", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://webflow.com" },
+            { name: "Bubble", logo: "🫧", desc: "No-code platform for building web applications, now with AI-assisted creation.", category: "App & Website Builders", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://bubble.io" },
+
+            // ===== Open Source & Local AI =====
+            { name: "Ollama", logo: "🦙", desc: "Run open-source language models on your own computer with a single command.", category: "Open Source & Local AI", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop, API", tag: "New", website: "https://ollama.com" },
+            { name: "LM Studio", logo: "🖥️", desc: "Desktop app for downloading and chatting with open models locally and privately.", category: "Open Source & Local AI", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://lmstudio.ai" },
+            { name: "Hugging Face", logo: "🤗", desc: "The main hub for open-source AI models, datasets and demo apps.", category: "Open Source & Local AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, API", tag: "New", website: "https://huggingface.co" },
+            { name: "Open WebUI", logo: "🪟", desc: "Self-hosted chat interface for local and remote AI models, open source.", category: "Open Source & Local AI", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://openwebui.com" },
+            { name: "Jan", logo: "💬", desc: "Open-source ChatGPT alternative that runs offline on your own device.", category: "Open Source & Local AI", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://jan.ai" },
+
+            // ===== AI Development Platforms =====
+            { name: "OpenRouter", logo: "🛰️", desc: "One API and one bill for hundreds of AI models from many providers.", category: "AI Development Platforms", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, API", tag: "New", website: "https://openrouter.ai" },
+            { name: "Replicate", logo: "🔁", desc: "Run and deploy open-source AI models through a simple API.", category: "AI Development Platforms", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, API", tag: "New", website: "https://replicate.com" },
+            { name: "LangChain", logo: "🔗", desc: "Open-source framework and tools for building applications powered by language models.", category: "AI Development Platforms", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "API", tag: "New", website: "https://www.langchain.com" },
+            { name: "LlamaIndex", logo: "📚", desc: "Framework for connecting language models to your own documents and data.", category: "AI Development Platforms", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "API", tag: "New", website: "https://www.llamaindex.ai" },
+            { name: "Together AI", logo: "🤝", desc: "Fast cloud platform for running and fine-tuning open-source models.", category: "AI Development Platforms", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, API", tag: "New", website: "https://www.together.ai" },
+
+            // ===== Photo Editing =====
+            { name: "Remove.bg", logo: "🪄", desc: "Removes image backgrounds automatically in seconds.", category: "Photo Editing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, API", tag: "New", website: "https://www.remove.bg" },
+            { name: "Photoroom", logo: "🛍️", desc: "Product photo editor with background removal and AI-generated backdrops.", category: "Photo Editing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.photoroom.com" },
+            { name: "Clipdrop", logo: "📎", desc: "Suite of AI image tools for relighting, cleanup, upscaling and background removal.", category: "Photo Editing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://clipdrop.co" },
+            { name: "Upscayl", logo: "🔍", desc: "Free open-source app that upscales low-resolution images with AI.", category: "Photo Editing", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://upscayl.org" },
+            { name: "Topaz Labs", logo: "🔭", desc: "AI photo and video software for sharpening, denoising and upscaling.", category: "Photo Editing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Desktop", tag: "New", website: "https://www.topazlabs.com" },
+
+            // ===== Customer Support =====
+            { name: "Intercom Fin", logo: "💁", desc: "AI agent that answers customer support questions using your help content.", category: "Customer Support", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://fin.ai" },
+            { name: "Zendesk AI", logo: "🟩", desc: "AI agents and assistants built into Zendesk's customer service platform.", category: "Customer Support", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.zendesk.com" },
+            { name: "Tidio", logo: "💭", desc: "Live chat and chatbot platform with an AI assistant for answering customers.", category: "Customer Support", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.tidio.com" },
+            { name: "Gorgias", logo: "🛒", desc: "Helpdesk for online stores with AI that handles common shopper questions.", category: "Customer Support", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.gorgias.com" },
+            { name: "Freshdesk", logo: "🌿", desc: "Customer support software with the Freddy AI assistant, including a free plan.", category: "Customer Support", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.freshworks.com/freshdesk/" },
+
+            // ===== Sales & CRM =====
+            { name: "Clay", logo: "📇", desc: "Finds and enriches lead data from many sources and automates outreach.", category: "Sales & CRM", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.clay.com" },
+            { name: "Apollo.io", logo: "🎯", desc: "Sales database and outreach platform with AI-assisted prospecting.", category: "Sales & CRM", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.apollo.io" },
+            { name: "Gong", logo: "🔔", desc: "Records and analyzes sales conversations to show what wins deals.", category: "Sales & CRM", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.gong.io" },
+            { name: "Attio", logo: "🗂️", desc: "Customizable CRM with AI features for managing customer relationships.", category: "Sales & CRM", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://attio.com" },
+            { name: "Pipedrive", logo: "📈", desc: "Sales CRM with an AI assistant that suggests next steps.", category: "Sales & CRM", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.pipedrive.com" },
+
+            // ===== Legal =====
+            { name: "Harvey", logo: "⚖️", desc: "AI assistant for law firms and legal teams: research, drafting and analysis.", category: "Legal", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.harvey.ai" },
+            { name: "Spellbook", logo: "📜", desc: "Drafts and reviews contracts directly inside Microsoft Word.", category: "Legal", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.spellbook.com" },
+            { name: "Luminance", logo: "🔦", desc: "Legal AI that reviews and negotiates contracts at scale.", category: "Legal", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.luminance.com" },
+            { name: "Legora", logo: "🏛️", desc: "Collaborative AI workspace for legal research, review and drafting.", category: "Legal", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://legora.com" },
+            { name: "Clio", logo: "🗃️", desc: "Legal practice management software with the Clio Duo AI assistant.", category: "Legal", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.clio.com" },
+
+            // ===== Healthcare =====
+            { name: "Abridge", logo: "🩺", desc: "Turns clinician-patient conversations into structured medical notes.", category: "Healthcare", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.abridge.com" },
+            { name: "Suki", logo: "🗒️", desc: "Voice assistant that helps clinicians finish documentation faster.", category: "Healthcare", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.suki.ai" },
+            { name: "OpenEvidence", logo: "🔎", desc: "Medical AI search for clinicians that answers questions with cited sources.", category: "Healthcare", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.openevidence.com" },
+            { name: "Ada Health", logo: "🩹", desc: "Symptom assessment app that guides people toward next steps; not a diagnosis.", category: "Healthcare", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://ada.com" },
+            { name: "DeepScribe", logo: "✍️", desc: "AI medical scribe that writes clinical notes during patient visits.", category: "Healthcare", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.deepscribe.ai" },
+
+            // ===== Finance & Accounting =====
+            { name: "AlphaSense", logo: "📊", desc: "Market intelligence search across filings, earnings transcripts and research.", category: "Finance & Accounting", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.alpha-sense.com" },
+            { name: "Hebbia", logo: "🧾", desc: "AI for analyzing large sets of financial and legal documents.", category: "Finance & Accounting", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.hebbia.com" },
+            { name: "Vic.ai", logo: "🧮", desc: "Automates invoice processing and approvals for accounting teams.", category: "Finance & Accounting", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.vic.ai" },
+            { name: "Digits", logo: "🔢", desc: "AI-powered accounting and bookkeeping platform for businesses.", category: "Finance & Accounting", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://digits.com" },
+            { name: "QuickBooks", logo: "💵", desc: "Accounting software with the Intuit Assist AI assistant for bookkeeping tasks.", category: "Finance & Accounting", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://quickbooks.intuit.com" },
+
+            // ===== Accessibility =====
+            { name: "Be My Eyes", logo: "👁️", desc: "Free app with an AI that describes surroundings and images for blind and low-vision users.", category: "Accessibility", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Mobile", tag: "New", website: "https://www.bemyeyes.com" },
+            { name: "Seeing AI", logo: "📱", desc: "Microsoft's free app that narrates text, people and objects for blind and low-vision users.", category: "Accessibility", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Mobile", tag: "New", website: "https://www.microsoft.com/en-us/ai/seeing-ai" },
+            { name: "Envision", logo: "🕶️", desc: "Reads text and describes scenes aloud for people with low vision.", category: "Accessibility", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Mobile", tag: "New", website: "https://www.letsenvision.com" },
+            { name: "Voiceitt", logo: "🗣️", desc: "Speech recognition designed for people with non-standard speech.", category: "Accessibility", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Mobile", tag: "New", website: "https://voiceitt.com" },
+            { name: "Ava", logo: "📝", desc: "Live captions for conversations and meetings for deaf and hard-of-hearing people.", category: "Accessibility", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.ava.me" },
+
+            // ===== Language Learning =====
+            { name: "Duolingo", logo: "🟢", desc: "Language-learning app with AI conversation practice in its Max plan.", category: "Language Learning", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.duolingo.com" },
+            { name: "Speak", logo: "💬", desc: "AI tutor app focused on speaking practice with instant feedback.", category: "Language Learning", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Mobile", tag: "New", website: "https://www.speak.com" },
+            { name: "Praktika", logo: "🧑‍🏫", desc: "AI avatar tutors for conversational English practice.", category: "Language Learning", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Mobile", tag: "New", website: "https://praktika.ai" },
+            { name: "Talkpal", logo: "🗨️", desc: "AI language partner for spoken and written practice.", category: "Language Learning", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://talkpal.ai" },
+
+            // ===== Email =====
+            { name: "Superhuman", logo: "⚡", desc: "Fast email client with AI that drafts replies and triages your inbox.", category: "Email", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Desktop, Mobile", tag: "New", website: "https://superhuman.com" },
+            { name: "Shortwave", logo: "📨", desc: "Email app with an AI assistant that searches, summarizes and drafts.", category: "Email", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.shortwave.com" },
+            { name: "Lavender", logo: "💜", desc: "Coaches you to write sales emails that get more replies.", category: "Email", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.lavender.ai" },
+            { name: "Fyxer AI", logo: "🧹", desc: "Sorts your inbox and drafts replies in your own tone.", category: "Email", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.fyxer.com" },
+
+            // ===== Travel =====
+            { name: "Mindtrip", logo: "🧳", desc: "AI travel planner that builds itineraries with maps and bookings.", category: "Travel", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://mindtrip.ai" },
+            { name: "Layla", logo: "🏝️", desc: "AI travel agent that plans trips through a chat.", category: "Travel", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://layla.ai" },
+            { name: "Wanderlog", logo: "🧭", desc: "Trip planner that combines itinerary, maps and AI suggestions.", category: "Travel", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://wanderlog.com" },
+
+            // ===== Code Review & Testing =====
+            { name: "CodeRabbit", logo: "🐇", desc: "AI reviewer that comments on pull requests automatically.", category: "Code Review & Testing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.coderabbit.ai" },
+            { name: "Qodo", logo: "✅", desc: "AI tools for generating tests and reviewing code, formerly CodiumAI.", category: "Code Review & Testing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://www.qodo.ai" },
+            { name: "Greptile", logo: "🔍", desc: "AI code reviewer that understands your whole codebase.", category: "Code Review & Testing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.greptile.com" },
+            { name: "Snyk", logo: "🛡️", desc: "Finds and fixes security issues in code and dependencies, with AI assistance.", category: "Code Review & Testing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Desktop", tag: "New", website: "https://snyk.io" },
+            // ===== Chatbots =====
+            { name: "Meta AI", logo: "🟦", desc: "Meta's free assistant, built into WhatsApp, Instagram and the web.", category: "Chatbots", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.meta.ai" },
+            { name: "Character.AI", logo: "🧑‍🎤", desc: "Chat with customizable AI characters for roleplay, practice and fun.", category: "Chatbots", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://character.ai" },
+            { name: "Duck.ai", logo: "🦆", desc: "Privacy-focused chat with several AI models from DuckDuckGo, no account needed.", category: "Chatbots", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://duck.ai" },
+
+            // ===== AI Search & Research =====
+            { name: "Kagi", logo: "🔎", desc: "Ad-free paid search engine with AI summaries and personalization.", category: "AI Search & Research", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://kagi.com" },
+            { name: "Exa", logo: "🧠", desc: "Search engine built for AI, finding pages by meaning rather than keywords.", category: "AI Search & Research", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, API", tag: "New", website: "https://exa.ai" },
+            { name: "SciSpace", logo: "📄", desc: "Search and read scientific papers with an AI that explains them.", category: "AI Search & Research", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://scispace.com" },
+            { name: "Semantic Scholar", logo: "🎓", desc: "Free AI-powered search engine for academic papers.", category: "AI Search & Research", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.semanticscholar.org" },
+            { name: "ResearchRabbit", logo: "🐰", desc: "Maps connected papers and authors to help you explore a research field.", category: "AI Search & Research", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.researchrabbit.ai" },
+
+            // ===== Image Generation =====
+            { name: "Krea", logo: "🎞️", desc: "Real-time AI image generation and enhancement for creative exploration.", category: "Image Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.krea.ai" },
+            { name: "Playground", logo: "🛝", desc: "Create and edit AI images and designs in an easy online editor.", category: "Image Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://playground.com" },
+            { name: "NightCafe", logo: "☕", desc: "Community-focused AI art generator with many models and daily challenges.", category: "Image Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://nightcafe.studio" },
+            { name: "Freepik", logo: "🧩", desc: "Design platform with AI image, video and editing tools and a stock library.", category: "Image Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.freepik.com" },
+
+            // ===== Coding =====
+            { name: "Cline", logo: "🤖", desc: "Open-source coding agent inside VS Code that asks for your approval at each step.", category: "Coding", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://cline.bot" },
+            { name: "Aider", logo: "🧑‍💻", desc: "Command-line tool for pair-programming with AI on your own codebase.", category: "Coding", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://aider.chat" },
+            { name: "JetBrains AI Assistant", logo: "🧠", desc: "AI chat, completion and refactoring built into JetBrains IDEs.", category: "Coding", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://www.jetbrains.com/ai/" },
+
+            // ===== Design =====
+            { name: "Microsoft Designer", logo: "🎨", desc: "Free graphic design app that creates posts, banners and images from a prompt.", category: "Design", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://designer.microsoft.com" },
+            { name: "Adobe Express", logo: "🟥", desc: "Quick design app with AI features for social posts, flyers and short videos.", category: "Design", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.adobe.com/express/" },
+            { name: "Visily", logo: "📐", desc: "Turns screenshots, sketches or text into editable app and web mockups.", category: "Design", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.visily.ai" },
+            { name: "Relume", logo: "🧱", desc: "AI sitemap and wireframe generator that speeds up website planning.", category: "Design", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.relume.io" },
+
+            // ===== Audio & Voice =====
+            { name: "Krisp", logo: "🔇", desc: "Removes background noise and echo from calls and recordings in real time.", category: "Audio & Voice", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Desktop, Mobile", tag: "New", website: "https://krisp.ai" },
+            { name: "Moises", logo: "🎚️", desc: "Separates vocals and instruments and gives musicians tools to practice.", category: "Audio & Voice", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://moises.ai" },
+            { name: "LALAL.AI", logo: "🎛️", desc: "Splits songs and recordings into vocals, instruments and noise.", category: "Audio & Voice", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.lalal.ai" },
+            { name: "Podcastle", logo: "🎙️", desc: "Browser studio for recording and editing podcasts with AI cleanup.", category: "Audio & Voice", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://podcastle.ai" },
+            { name: "LANDR", logo: "🎧", desc: "Online music mastering and distribution with AI-assisted mastering.", category: "Audio & Voice", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.landr.com" },
+
+            // ===== Music Generation =====
+            { name: "Stable Audio", logo: "🔊", desc: "Generates music and sound effects from text prompts, from Stability AI.", category: "Music Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://stableaudio.com" },
+            { name: "Mubert", logo: "📻", desc: "Creates royalty-free background music with AI for videos and streams.", category: "Music Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, API", tag: "New", website: "https://mubert.com" },
+            { name: "Loudly", logo: "🥁", desc: "AI music generator for custom tracks and royalty-free soundtracks.", category: "Music Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.loudly.com" },
+            { name: "Boomy", logo: "🎤", desc: "Create original songs in seconds and release them to streaming platforms.", category: "Music Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://boomy.com" },
+            { name: "Soundful", logo: "🎹", desc: "Generates royalty-free tracks in many genres for creators.", category: "Music Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://soundful.com" },
+
+            // ===== Writing =====
+            { name: "ProWritingAid", logo: "📝", desc: "Grammar and style checker with in-depth reports and AI rewriting.", category: "Writing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Desktop", tag: "New", website: "https://prowritingaid.com" },
+            { name: "LanguageTool", logo: "🔤", desc: "Multilingual grammar and spell checker with AI-powered suggestions.", category: "Writing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Desktop", tag: "New", website: "https://languagetool.org" },
+            { name: "Wordtune", logo: "🔁", desc: "Rewrites sentences to improve clarity, tone and length.", category: "Writing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.wordtune.com" },
+            { name: "Jenni AI", logo: "🎓", desc: "AI writing assistant for essays and research papers with citation support.", category: "Writing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://jenni.ai" },
+
+            // ===== Video Generation =====
+            { name: "OpusClip", logo: "✂️", desc: "Turns long videos into short clips for social media.", category: "Video Generation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.opus.pro" },
+            { name: "D-ID", logo: "🗣️", desc: "Creates talking avatar videos from a photo and a script.", category: "Video Generation", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, API", tag: "New", website: "https://www.d-id.com" },
+            { name: "Colossyan", logo: "🎓", desc: "AI presenter videos for training and internal communication.", category: "Video Generation", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.colossyan.com" },
+
+            // ===== Social Media =====
+            { name: "Later", logo: "📅", desc: "Social media scheduler for Instagram, TikTok and more, with AI caption help.", category: "Social Media", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://later.com" },
+            { name: "Sprout Social", logo: "🌱", desc: "Social media management suite with AI-assisted publishing and analytics.", category: "Social Media", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://sproutsocial.com" },
+            { name: "Metricool", logo: "📊", desc: "Schedule posts and track results across social networks in one dashboard.", category: "Social Media", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://metricool.com" },
+            { name: "Publer", logo: "🗓️", desc: "Social media scheduling tool with AI writing and design assistance.", category: "Social Media", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://publer.com" },
+
+            // ===== SEO =====
+            { name: "Clearscope", logo: "🔭", desc: "Content optimization tool that shows which terms to cover to rank well.", category: "SEO", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.clearscope.io" },
+            { name: "MarketMuse", logo: "🧠", desc: "AI content planning platform that finds topic gaps and builds briefs.", category: "SEO", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.marketmuse.com" },
+            { name: "SE Ranking", logo: "📈", desc: "All-in-one SEO platform with rank tracking and AI content tools.", category: "SEO", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://seranking.com" },
+            { name: "Rank Math", logo: "🧮", desc: "WordPress SEO plugin with an AI assistant for titles, descriptions and content.", category: "SEO", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://rankmath.com" },
+
+            // ===== Education =====
+            { name: "Photomath", logo: "➗", desc: "Scan a math problem to get step-by-step explanations.", category: "Education", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Mobile", tag: "New", website: "https://photomath.com" },
+            { name: "WolframAlpha", logo: "🧮", desc: "Computational engine that solves math and science problems with worked steps.", category: "Education", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.wolframalpha.com" },
+            { name: "MagicSchool", logo: "🏫", desc: "AI tools for teachers that plan lessons, create materials and give feedback.", category: "Education", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.magicschool.ai" },
+            { name: "Quizgecko", logo: "🦎", desc: "Generates quizzes and study questions from any text, document or link.", category: "Education", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://quizgecko.com" },
+
+            // ===== Productivity =====
+            { name: "Reclaim.ai", logo: "🗓️", desc: "Smart calendar that protects focus time and reschedules tasks automatically.", category: "Productivity", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://reclaim.ai" },
+            { name: "Sunsama", logo: "☀️", desc: "Daily planner that pulls tasks from your tools into a realistic schedule.", category: "Productivity", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Desktop, Mobile", tag: "New", website: "https://www.sunsama.com" },
+            { name: "Todoist", logo: "✔️", desc: "Task manager with an AI assistant for breaking down and planning tasks.", category: "Productivity", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Desktop, Mobile", tag: "New", website: "https://todoist.com" },
+            { name: "Raycast", logo: "🔍", desc: "Launcher with built-in AI chat and quick commands for faster work.", category: "Productivity", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://www.raycast.com" },
+
+            // ===== Marketing =====
+            { name: "Klaviyo", logo: "📬", desc: "Email and SMS marketing platform with AI for segmentation and content.", category: "Marketing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.klaviyo.com" },
+            { name: "Brevo", logo: "📧", desc: "Marketing platform for email, SMS and chat with AI-assisted content.", category: "Marketing", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.brevo.com" },
+            { name: "ActiveCampaign", logo: "🔄", desc: "Marketing automation and CRM with AI-assisted campaigns.", category: "Marketing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.activecampaign.com" },
+            { name: "Typeface", logo: "✨", desc: "Enterprise platform for creating on-brand marketing content with AI.", category: "Marketing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.typeface.ai" },
+            { name: "Madgicx", logo: "🎯", desc: "Ad optimization platform for Meta ads with AI recommendations.", category: "Marketing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://madgicx.com" },
+            { name: "Pencil", logo: "✏️", desc: "Generates and tests ad creative variations for performance marketing.", category: "Marketing", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://trypencil.com" },
+
+            // ===== Automation =====
+            { name: "Lindy", logo: "🤖", desc: "Build AI assistants that handle email, meetings and routine business tasks.", category: "Automation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.lindy.ai" },
+            { name: "Pipedream", logo: "🌊", desc: "Developer-friendly workflow automation with code and AI steps.", category: "Automation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://pipedream.com" },
+            { name: "Gumloop", logo: "🔁", desc: "No-code builder for AI automations that collect, analyze and act on data.", category: "Automation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.gumloop.com" },
+            { name: "IFTTT", logo: "🔌", desc: "Simple automations that connect apps and smart devices.", category: "Automation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://ifttt.com" },
+            { name: "Workato", logo: "🏢", desc: "Enterprise automation and integration platform with AI agents.", category: "Automation", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.workato.com" },
+
+            // ===== Data Analytics =====
+            { name: "Rows", logo: "📄", desc: "Spreadsheet with built-in AI for analysis, data import and charts.", category: "Data Analytics", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://rows.com" },
+            { name: "Formula Bot", logo: "➗", desc: "Generates and explains spreadsheet formulas and analyzes data from plain language.", category: "Data Analytics", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://formulabot.com" },
+            { name: "Metabase", logo: "📉", desc: "Open-source business intelligence tool where you can ask questions about your data.", category: "Data Analytics", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.metabase.com" },
+            { name: "ThoughtSpot", logo: "💡", desc: "Search-driven analytics that answers business questions in plain language.", category: "Data Analytics", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.thoughtspot.com" },
+
+            // ===== AI Agents =====
+            { name: "Voiceflow", logo: "🗨️", desc: "Design and launch conversational chat and voice agents without code.", category: "AI Agents", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.voiceflow.com" },
+            { name: "Botpress", logo: "🤖", desc: "Platform for building and deploying AI agents and chatbots.", category: "AI Agents", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://botpress.com" },
+            { name: "Langflow", logo: "🌀", desc: "Visual builder for AI agents and workflows, open source.", category: "AI Agents", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.langflow.org" },
+            { name: "Relevance AI", logo: "🧑‍🤝‍🧑", desc: "Create teams of AI agents that automate business tasks.", category: "AI Agents", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://relevanceai.com" },
+
+            // ===== Presentations =====
+            { name: "Pitch", logo: "🎯", desc: "Collaborative presentation software with AI to draft and polish decks.", category: "Presentations", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://pitch.com" },
+            { name: "Prezi", logo: "🔍", desc: "Dynamic, zooming presentations with AI help for creating content.", category: "Presentations", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://prezi.com" },
+            { name: "Decktopus", logo: "🐙", desc: "AI presentation builder that creates a deck from your topic.", category: "Presentations", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.decktopus.com" },
+            { name: "Presentations.AI", logo: "🖼️", desc: "Turns text or documents into designed presentations.", category: "Presentations", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.presentations.ai" },
+            { name: "Visme", logo: "📊", desc: "Design tool for presentations, infographics and reports with AI generators.", category: "Presentations", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.visme.co" },
+
+            // ===== Meetings & Transcription =====
+            { name: "Granola", logo: "📝", desc: "Notepad that blends your typed notes with the meeting transcript, no bot joins the call.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Desktop", tag: "New", website: "https://www.granola.ai" },
+            { name: "Notta", logo: "🗣️", desc: "Records and transcribes meetings in many languages and summarizes them.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.notta.ai" },
+            { name: "Read AI", logo: "📋", desc: "Meeting assistant that summarizes calls and tracks engagement and action items.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.read.ai" },
+            { name: "MeetGeek", logo: "🤓", desc: "Records, transcribes and summarizes meetings and shares the highlights.", category: "Meetings & Transcription", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://meetgeek.ai" },
+            { name: "Rev", logo: "🎤", desc: "Transcription and captions with AI and human options.", category: "Meetings & Transcription", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://www.rev.com" },
+
+            // ===== Documents & Knowledge =====
+            { name: "Glean", logo: "🔍", desc: "Work assistant that searches across all of your company's apps.", category: "Documents & Knowledge", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.glean.com" },
+            { name: "Guru", logo: "🧠", desc: "Company knowledge base that surfaces verified answers inside the tools you use.", category: "Documents & Knowledge", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.getguru.com" },
+            { name: "PDF.ai", logo: "📑", desc: "Chat with PDFs and get answers with page references.", category: "Documents & Knowledge", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://pdf.ai" },
+            { name: "Readwise", logo: "📖", desc: "Collects your highlights and reading, with AI to ask questions about them.", category: "Documents & Knowledge", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web, Mobile", tag: "New", website: "https://readwise.io" },
+
+            // ===== 3D & Spatial AI =====
+            { name: "Blockade Labs", logo: "🌅", desc: "Generates 360-degree skybox environments from text.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.blockadelabs.com" },
+            { name: "Polycam", logo: "📸", desc: "Scan real objects and spaces into 3D models with your phone.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://poly.cam" },
+            { name: "Hyper3D", logo: "🧊", desc: "Generates 3D models from text or images using the Rodin model.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://hyper3d.ai" },
+            { name: "CSM", logo: "🎲", desc: "Turns images and text into 3D assets for games and design.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.csm.ai" },
+            { name: "Sloyd", logo: "🪑", desc: "Generates customizable 3D models for games and apps in seconds.", category: "3D & Spatial AI", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.sloyd.ai" },
+
+            // ===== Translation =====
+            { name: "Microsoft Translator", logo: "🌐", desc: "Translates text, speech and conversations across 100+ languages.", category: "Translation", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://translator.microsoft.com" },
+            { name: "Reverso", logo: "🔤", desc: "Translation with context examples and a built-in rewriting assistant.", category: "Translation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.reverso.net" },
+            { name: "Smartcat", logo: "🈯", desc: "Translation platform that combines AI with human linguists.", category: "Translation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://www.smartcat.com" },
+            { name: "Crowdin", logo: "👥", desc: "Localization management platform with AI translation for apps and sites.", category: "Translation", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web", tag: "New", website: "https://crowdin.com" },
+            { name: "Weglot", logo: "🌍", desc: "Translates and displays your website in multiple languages.", category: "Translation", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://weglot.com" },
+            // ===== Chatbots =====
             { name: "Qwen Chat", logo: "💬", desc: "Alibaba's free AI assistant with strong coding and multilingual skills.", category: "Chatbots", pricing: "Free", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://chat.qwen.ai" },
             { name: "Kimi", logo: "💬", desc: "Moonshot AI's assistant, known for very long context and strong reasoning.", category: "Chatbots", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Mobile", tag: "New", website: "https://www.kimi.com" },
             { name: "Brave Leo", logo: "💬", desc: "AI assistant built into the Brave browser with a privacy-first design.", category: "Chatbots", pricing: "Freemium", rating: 4.0, users: "many", free: true, platform: "Web, Desktop, Mobile", tag: "New", website: "https://brave.com/leo/" },
@@ -5018,6 +5370,8 @@
             { name: "Textio", logo: "🤝", desc: "Improves the language of job posts and feedback to reduce bias.", category: "HR & Recruitment", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://textio.com" },
             { name: "Beamery", logo: "🤝", desc: "Talent lifecycle platform with AI for skills and recruiting.", category: "HR & Recruitment", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://beamery.com" },
             { name: "Phenom", logo: "🤝", desc: "Talent experience platform that matches candidates with jobs.", category: "HR & Recruitment", pricing: "Paid", rating: 4.0, users: "many", free: false, platform: "Web", tag: "New", website: "https://www.phenom.com" },
+        ];
+
 
         const COMMUNITY_COLLECTIONS = [
             { ico: "📚", title: "AI for Students", desc: "Tools to help with studying, research, and writing.",
@@ -5360,8 +5714,22 @@
         // ===== ADDON LOCATION: category icon/color lookup — add entries here
         // as you add new tool categories. Anything missing falls back to a
         // sensible default instead of ever showing "0 tools".
-  const CATEGORY_STYLE = { ...(window.EXTRA_CATEGORY_STYLE || {}),
-           "App & Website Builders":   { ico: "🏗️", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
+  const CATEGORY_STYLE = {
+            "Chatbots":         { ico: "💬", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
+            "Writing":          { ico: "✍️", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
+            "Coding":           { ico: "💻", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
+            "Image Generation": { ico: "🎨", color: "#d8b4fe", bg: "rgba(168,85,247,0.15)" },
+            "Video Generation": { ico: "🎬", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
+            "Audio & Voice":    { ico: "🎙️", color: "#f0abfc", bg: "rgba(232,121,249,0.15)" },
+            "Productivity":     { ico: "📋", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
+            "Automation":       { ico: "⚡", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
+            "Design":           { ico: "🎨", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
+            "Marketing":        { ico: "📈", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
+            "Education":        { ico: "🎓", color: "#f0abfc", bg: "rgba(232,121,249,0.15)" },
+            "Data Analytics":   { ico: "📊", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
+            "Social Media":     { ico: "📱", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
+            "SEO":              { ico: "🌐", color: "#f0abfc", bg: "rgba(232,121,249,0.15)" },
+            "App & Website Builders":   { ico: "🏗️", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
             "Open Source & Local AI":   { ico: "🏠", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
             "AI Development Platforms": { ico: "🛠️", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
             "Photo Editing":            { ico: "📷", color: "#d8b4fe", bg: "rgba(168,85,247,0.15)" },
@@ -5386,7 +5754,7 @@
             "HR & Recruitment":         { ico: "🤝", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" },
             "E-commerce & Retail":      { ico: "🛍️", color: "#6ee7b7", bg: "rgba(52,211,153,0.15)" },
             "AI Testing & Evaluation":  { ico: "🧭", color: "#67e8f9", bg: "rgba(34,211,238,0.15)" },
-};
+        };
         const DEFAULT_CATEGORY_STYLE = { ico: "🔧", color: "#a5b4fc", bg: "rgba(99,102,241,0.15)" };
 
         // Derived directly from TOOLS — a category literally cannot exist
@@ -5891,94 +6259,48 @@
         // =========================================
         // AI WORKFLOW GENERATOR (Gemini)
         // =========================================
-        const AI_API_KEY = 'PASTE_YOUR_GOOGLE_GEMINI_KEY_HERE';
-
-        async function getAISummary(notificationsText) {
-            if (AI_API_KEY === 'PASTE_YOUR_GOOGLE_GEMINI_KEY_HERE') {
-                return "⚠️ Please set your Gemini API key in the code (AI_API_KEY variable). Get one at aistudio.google.com";
-            }
-            try {
-                const response = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${AI_API_KEY}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: `Summarize these notifications in a short, friendly way: ${notificationsText}` }] }]
-                        })
-                    });
-                const data = await response.json();
-                if (data.candidates && data.candidates[0]) {
-                    return data.candidates[0].content.parts[0].text;
-                }
-                return "🤖 AI summary: No notifications to summarize right now.";
-            } catch (e) {
-                console.error("AI Summary error:", e);
-                return "🤖 AI summary temporarily unavailable. Please try again.";
-            }
-        }
+        
 
         let currentAIWorkflow = null;
 
         async function generateAIWorkflow(userGoal) {
             const resultDiv = document.getElementById('aiWorkflowResult');
             const stepsDiv = document.getElementById('aiWorkflowSteps');
-
             if (!resultDiv || !stepsDiv) return;
 
             resultDiv.style.display = 'block';
             stepsDiv.innerHTML = `
-                        <div style="text-align:center; padding:30px;">
-                            <div class="login-loading" style="width:24px; height:24px;"></div>
-                            <p style="color:var(--text-dim); margin-top:12px; font-size:14px;">🤖 AI is generating your custom workflow...</p>
-                            <p style="color:var(--text-dimmer); font-size:12px; margin-top:4px;">This may take a few seconds</p>
-                        </div>
-                    `;
-
+                <div style="text-align:center; padding:30px;">
+                    <div class="login-loading" style="width:24px; height:24px;"></div>
+                    <p style="color:var(--text-dim); margin-top:12px; font-size:14px;">🤖 AI is generating your custom workflow...</p>
+                </div>`;
             resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+            const safeGoal = escapeHtml(userGoal);
+            let steps = null;
             try {
-                const aiPrompt = `
-                            Create a detailed step-by-step workflow for: "${userGoal}"
-
-                            Return ONLY a JSON array of steps. Each step must have:
-                            - "title": The action to take (max 40 chars)
-                            - "tool": A REAL AI tool name from this list: ChatGPT, Claude, Gemini, Perplexity, Midjourney, Runway, Cursor, GitHub Copilot, Canva AI, ElevenLabs, Synthesia, Leonardo AI, Adobe Firefly, Jasper, Suno, Descript, CapCut AI, Codeium, Replit AI, Beautiful.ai, Tome, Buffer AI, Surfer SEO, Murf AI, PlayHT, Ideogram, Krea AI, Pika, Luma Dream Machine, HeyGen, MagicSchool AI, Zapier AI, Grammarly AI
-                            - "description": What this step accomplishes (max 60 chars)
-
-                            Example: [{"title":"Generate Script","tool":"ChatGPT","description":"Write video script"},{"title":"Create Voiceover","tool":"ElevenLabs","description":"AI voice narration"}]
-
-                            Generate 4-6 steps. Return ONLY the JSON array, no other text.
-                        `;
-
-                const aiResponse = await getAISummary(aiPrompt);
-                let workflowSteps = [];
-
-                try {
-                    let cleanedResponse = aiResponse.replace(/```json/g, '').replace(/```/g, '').trim();
-                    const jsonMatch = cleanedResponse.match(/\[[\s\S]*\]/);
-                    if (jsonMatch) {
-                        workflowSteps = JSON.parse(jsonMatch[0]);
-                    } else {
-                        workflowSteps = JSON.parse(cleanedResponse);
-                    }
-                } catch (e) {
-                    workflowSteps = extractStepsManually(aiResponse);
-                }
-
-                if (!workflowSteps || workflowSteps.length === 0) {
-                    workflowSteps = getFallbackWorkflow(userGoal);
-                }
-
-                displayWorkflowSteps(workflowSteps, userGoal);
-                currentAIWorkflow = { goal: userGoal, steps: workflowSteps };
-
-            } catch (error) {
-                console.error('AI Workflow error:', error);
-                const fallbackSteps = getFallbackWorkflow(userGoal);
-                displayWorkflowSteps(fallbackSteps, userGoal);
-                currentAIWorkflow = { goal: userGoal, steps: fallbackSteps };
+                const res = await fetch('/api/workflow', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ goal: userGoal, tools: TOOLS.map(t => t.name) })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || 'Request failed');
+                steps = data.steps.map(s => ({
+                    title: escapeHtml(s.title),
+                    description: escapeHtml(s.description),
+                    tool: s.tool
+                }));
+            } catch (err) {
+                console.error('AI workflow error:', err);
+                showToast('The AI is unavailable right now, so here is a suggested workflow instead.', 'info', 4500);
             }
+
+            if (!steps || !steps.length) steps = getFallbackWorkflow(userGoal);
+            displayWorkflowSteps(steps, safeGoal);
+            currentAIWorkflow = { goal: safeGoal, steps };
         }
+
 
         function displayWorkflowSteps(steps, goal) {
             const stepsDiv = document.getElementById('aiWorkflowSteps');
@@ -6311,14 +6633,21 @@
             }
         }
 
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function safeUrl(u) {
+            return /^https?:\/\//i.test(u || '') ? u : '';
+        }
+
         function statusBadge(status) {
-            const s = status || 'pending';
+            const s = ['pending', 'approved', 'rejected'].includes(status) ? status : 'pending';
             const map = {
                 pending: 'background:rgba(251,191,36,0.15); color:var(--amber);',
                 approved: 'background:rgba(52,211,153,0.15); color:var(--emerald);',
                 rejected: 'background:rgba(251,113,133,0.15); color:var(--rose);'
             };
-            return `<span class="badge" style="${map[s] || map.pending}">${s}</span>`;
+            return `<span class="badge" style="${map[s]}">${s}</span>`;
         }
 
         function renderSubmissionsList(rows) {
@@ -6333,15 +6662,15 @@
                         <div class="settings-card" style="margin-bottom:12px;">
                             <div class="field-group" style="margin-bottom:10px;">
                                 <label class="field-label">Tool Name</label>
-                                <input class="setting-input" style="width:100%;" id="editName-${r.id}" value="${(r.tool_name || '').replace(/"/g, '&quot;')}">
+                                <input class="setting-input" style="width:100%;" id="editName-${r.id}" value="${escapeHtml(r.tool_name)}">
                             </div>
                             <div class="field-group" style="margin-bottom:10px;">
                                 <label class="field-label">Website</label>
-                                <input class="setting-input" style="width:100%;" id="editWebsite-${r.id}" value="${(r.website || '').replace(/"/g, '&quot;')}">
+                                <input class="setting-input" style="width:100%;" id="editWebsite-${r.id}" value="${escapeHtml(r.website)}">
                             </div>
                             <div class="field-group" style="margin-bottom:10px;">
                                 <label class="field-label">Description</label>
-                                <textarea class="setting-input" style="width:100%; min-height:70px; resize:vertical; font-family:inherit;" id="editDesc-${r.id}">${r.description || ''}</textarea>
+                                <textarea class="setting-input" style="width:100%; min-height:70px; resize:vertical; font-family:inherit;" id="editDesc-${r.id}">${escapeHtml(r.description)}</textarea>
                             </div>
                             <div style="display:flex; gap:8px;">
                                 <button class="btn-primary" style="padding:6px 14px; font-size:12px;" data-submission-action="save-edit" data-submission-id="${r.id}">💾 Save</button>
@@ -6350,14 +6679,18 @@
                         </div>
                     `;
                 }
+                const site = safeUrl(r.website);
+                const siteHtml = !r.website ? '' : site
+                    ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:#a5b4fc;">${escapeHtml(site)}</a>`
+                    : `<span style="font-size:12px; color:var(--text-dimmer);">${escapeHtml(r.website)}</span>`;
                 return `
                         <div class="settings-card" style="margin-bottom:12px;">
                             <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
                                 <div>
-                                    <p style="font-weight:700; font-size:15px;">${r.tool_name} ${statusBadge(r.status)}</p>
-                                    <p style="font-size:12px; color:var(--text-dim); margin-top:4px;">${r.description || ''}</p>
-                                    ${r.website ? `<a href="${r.website}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:#a5b4fc;">${r.website}</a>` : ''}
-                                    <p style="font-size:11px; color:var(--text-dimmer); margin-top:6px;">From: ${r.submitted_by_email || 'unknown'}</p>
+                                    <p style="font-weight:700; font-size:15px;">${escapeHtml(r.tool_name)} ${statusBadge(r.status)}</p>
+                                    <p style="font-size:12px; color:var(--text-dim); margin-top:4px;">${escapeHtml(r.description)}</p>
+                                    ${siteHtml}
+                                    <p style="font-size:11px; color:var(--text-dimmer); margin-top:6px;">From: ${escapeHtml(r.submitted_by_email || 'unknown')}</p>
                                 </div>
                             </div>
                             <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
@@ -6370,6 +6703,7 @@
                     `;
             }).join('');
         }
+
 
         async function updateSubmissionStatus(id, status) {
             if (!supabaseAvailable || !supabaseClient) return;
@@ -6760,7 +7094,7 @@
             }
             ['toolCount', 'categoryCount'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) animateCountUp(el, el.textContent || '0');
+                if (el) animateCountUp(el, String(id === 'toolCount' ? TOOLS.length : CATEGORIES.length));
             });
 
             // Check session on load
@@ -7499,5 +7833,6 @@
     </script>
     <script src="stack.js"></script>
     <script src="palette.js"></script>
+    <script src="workflows.js"></script>
 </body>
 </html>
